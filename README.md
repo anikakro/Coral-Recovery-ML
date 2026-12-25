@@ -51,15 +51,16 @@ It produces three files in `data/processed/`:
 | No outliers | 19,267 | 3,004 |
 
 Outlier removal deletes many real reefs, such as offshore reefs and very healthy or algae-dominated sites, so results should be compared with and without it.
+Planned Steps 
+1. Prepare the data. I will download the Heatwaves and Coral-Recovery Database (HeatCRD; van Woesik & Kratochwill, 2024) and write scripts, with help from an AI assistant (Claude, Anthropic), that check for clear errors: impossible cover values, coordinates on land, missing dates, and duplicates. Clear errors will be removed, and the scripts will save a log of everything flagged so the process can be rerun. Unusually fast or slow recoveries are not errors, so I will keep them, flag them using a rule written before modeling, and run the analysis with and without them.
+2.  Build the recovery labels. For each reef surveyed before and after a heatwave (DHW ≥ 4), I will calculate the coral cover lost (cover before the heatwave minus the first cover afterward) and the proportion of that loss regained by the end of a fixed window. I will keep only reefs that lost at least 20% of their cover. After counting how many reefs have surveys at each interval, I will test windows of 3, 5, and 10 years and choose the main window from those counts.
+3.   Extract satellite variables. For each reef, I will pull heat stress from NOAA Coral Reef Watch and additional indicators from NASA ocean-color and sea-surface temperature archives, using the pixel nearest each site. I will use only information available by the end of the heatwave, so the model is a true forecast of recovery.
+4.    Split by region. I will group reefs by the marine realms recorded in HeatCRD, train on all but one realm, test on the realm left out, and repeat for each realm.
+5. Train and compare. I will train the heat-only and full random forest models with identical settings, tuning only within the training regions. I will compare their errors on the held-out regions (RMSE and R²) against each other and against a baseline that always predicts the average recovery. I will repeat this across the recovery windows and loss thresholds to check that the conclusions don't depend on one choice.
+6.  Interpret and map. I will rank variables by permutation importance and map predicted recovery potential for regions covered by the training data.
+7.   Share. All code will be documented and stored on GitHub.
 
-## Planned steps
-
-2. Build recovery labels (proportion of lost cover regained)
-3. Add satellite-derived variables
-4. Split by region
-5. Train and compare a heat-only model and a multi-indicator model
-6. Interpret and map
 
 ## AI assistance
 
-The scripts were written with help from Claude (Anthropic, Sonnet 5.5) and reviewed by [your name].
+The scripts were written with help from Claude (Anthropic, Sonnet 5.5) and reviewed by Anika Krothapalli
