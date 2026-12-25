@@ -6,9 +6,6 @@ Work in progress for the MIT THINK proposal.
 
 **Hypothesis:**A machine-learning model that combines heat stress with additional satellite-derived environmental indicators will predict recovery after marine heatwaves more accurately than a model using heat-stress metrics alone. Here, recovery is the proportion of the live coral cover lost during a heatwave that a reef regains within a fixed number of years. I will test this hypothesis on reefs from regions not used to train either model.
 
-
-**Recovery** is defined as the proportion of the live coral cover lost during a heatwave that a reef regains within a fixed number of years.
-
 ## Data
 
 `data/raw/DATA_SET_UN_CLEANED__csv_.csv` is the summary table of the Heatwaves and Coral-Recovery Database (HeatCRD), hosted by BCO-DMO (dataset 933334). It has one row per coral survey, with coral cover, site descriptors, and thermal-stress metrics.
