@@ -4,7 +4,8 @@ Work in progress for the MIT THINK proposal.
 
 **Research question:** Can machine learning use satellite-derived environmental data to predict how well coral reefs recover (regain live coral cover) after marine heatwaves?
 
-**Hypothesis:** A model that combines heat stress with additional satellite-derived indicators will predict recovery more accurately than a model using heat-stress metrics alone, on reefs from regions not used for training.
+**Hypothesis:**A machine-learning model that combines heat stress with additional satellite-derived environmental indicators will predict recovery after marine heatwaves more accurately than a model using heat-stress metrics alone. Here, recovery is the proportion of the live coral cover lost during a heatwave that a reef regains within a fixed number of years. I will test this hypothesis on reefs from regions not used to train either model.
+
 
 **Recovery** is defined as the proportion of the live coral cover lost during a heatwave that a reef regains within a fixed number of years.
 
