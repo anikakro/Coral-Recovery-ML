@@ -16,7 +16,7 @@ below and everything is rebuilt, so the cleaning is reproducible.
 import pandas as pd
 from global_land_mask import globe   # pip install global-land-mask
 
-# ---------------------------------------------------------------- settings
+
 RAW_CSV = "data/raw/DATA_SET_UN_CLEANED__csv_.csv"
 OUT_DIR = "data/processed"
 
@@ -28,7 +28,7 @@ OUTLIER_COLUMNS = [  # numeric columns tested for outliers
 ]
 INLAND_STEP = 0.05   # ~5 km. A point counts as "clearly inland" only if it AND its
                      # 8 neighbours at +/- this many degrees are all land.
-# ------------------------------------------------------------------------
+
 
 df = pd.read_csv(RAW_CSV, skiprows=1, low_memory=False)
 print(f"Raw rows: {len(df)}")
@@ -43,7 +43,6 @@ def flag(mask, stage, reason, detail=""):
     return mask
 
 
-# ------------------------------------------------ stage 1: clear errors
 print("\nStage 1: errors")
 err = pd.Series(False, index=df.index)
 
@@ -86,7 +85,7 @@ print(f"  (kept) rows missing month or day: {int(df['Date_Month'].isna().sum())}
 clean = df[~err].copy()
 print(f"\nRows after removing errors: {len(clean)}")
 
-# -------------------------------------------- stage 2: statistical outliers
+
 print(f"\nStage 2: outliers (IQR fence, k = {IQR_K})")
 out = pd.Series(False, index=clean.index)
 why = {i: [] for i in clean.index}
@@ -106,7 +105,7 @@ print(f"  rows with at least one outlier value: {int(out.sum())}")
 no_out = clean[~out].copy()
 print(f"Rows after removing outliers: {len(no_out)}")
 
-# ------------------------------------------------------------- save files
+
 clean.to_csv(f"{OUT_DIR}/heatcrd_errors_removed.csv", index=False)
 no_out.to_csv(f"{OUT_DIR}/heatcrd_no_outliers.csv", index=False)
 
@@ -115,7 +114,7 @@ log.insert(1, "Site_ID", df.loc[log["row_index"], "Site_ID"].values)
 log.insert(2, "Sample_ID", df.loc[log["row_index"], "Sample_ID"].values)
 log.drop(columns="row_index").to_csv(f"{OUT_DIR}/removed_rows_log.csv", index=False)
 
-# ------------------------------------------------ what it means for the project
+
 print("\nSites with repeated surveys (needed to measure recovery):")
 for name, d in [("raw", df), ("errors removed", clean), ("no outliers", no_out)]:
     n = d.groupby("Site_ID").size()
