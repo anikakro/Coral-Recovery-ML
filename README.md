@@ -12,8 +12,6 @@ Work in progress for the MIT THINK proposal.
 
 Source paper: van Woesik, R., & Kratochwill, C. (2024). A global database on coral recovery following marine heatwaves. *Scientific Data, 11*. https://doi.org/10.1038/s41597-024-03221-3
 
-The raw file is unchanged except that it was exported from Apple Numbers to CSV. Its first line is a title, which the script skips. Check the data license at BCO-DMO before sharing this repository publicly.
-
 ## Repository layout
 
 ```
